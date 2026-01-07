@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Cache Simulator – LRU Mode</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top-bar">
+  <h1>Cache Simulator</h1>
+  <div class="mode">LRU Replacement</div>
+  <button onclick="toggleTheme()" class="theme-btn">🌙</button>
+</header>
+
+<div class="layout">
+
+  <!-- INFO PANEL -->
+  <aside class="info-panel">
+    <h2>LRU Cache</h2>
+    <p>
+      Least Recently Used cache evicts the entry that was accessed
+      farthest in the past.
+    </p>
+
+    <ul>
+      <li>Fast access</li>
+      <li>Predictable eviction</li>
+      <li>Used in OS & browsers</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN SIMULATOR -->
+  <main class="simulator">
+
+    <div class="setup">
+      <label>Cache Size</label>
+      <input type="number" id="capacity" value="3">
+      <button onclick="createCache()">Initialize</button>
+    </div>
+
+    <div class="actions">
+      <input type="text" id="key" placeholder="Key">
+      <input type="text" id="value" placeholder="Value">
+      <button onclick="put()">PUT</button>
+    </div>
+
+    <div class="actions">
+      <input type="text" id="getKey" placeholder="Key">
+      <button onclick="get()">GET</button>
+    </div>
+
+    <button class="reset" onclick="clearCache()">Reset Cache</button>
+
+    <p id="message"></p>
+
+    <h3>Cache Order</h3>
+    <div class="direction">
+      <span>MRU</span>
+      <span>→</span>
+      <span>LRU</span>
+    </div>
+
+    <div id="cache" class="cache-line"></div>
+  </main>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
